@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gold Loan Calculator & Voucher Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- LOGIN CONTAINER -->
+    <div id="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <img src="logo.png" alt="Bank Logo" style="height: 100px; display: block; margin: 0 auto 15px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));">
+                <h1 style="font-size: 18px; line-height: 1.3; font-weight: 700; color: var(--primary-color);">THE JUNAGADH COMMERCIAL CO-OPERATIVE BANK LTD.</h1>
+                <p style="margin-top: 5px; font-weight: 600; color: var(--accent-gold); letter-spacing: 1px; font-size: 12px;">GOLD LOAN CALCULATOR</p>
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-username">Select Branch / Role</label>
+                    <select id="login-username" class="form-control" required>
+                        <option value="" disabled selected>Select your branch</option>
+                        <option value="Head Office">Head Office (Administrator)</option>
+                        <!-- 17 Branches -->
+                        <option value="Branch 01 - Ahmedabad">Branch 01 - Ahmedabad</option>
+                        <option value="Branch 02 - Surat">Branch 02 - Surat</option>
+                        <option value="Branch 03 - Vadodara">Branch 03 - Vadodara</option>
+                        <option value="Branch 04 - Rajkot">Branch 04 - Rajkot</option>
+                        <option value="Branch 05 - Bhavnagar">Branch 05 - Bhavnagar</option>
+                        <option value="Branch 06 - Jamnagar">Branch 06 - Jamnagar</option>
+                        <option value="Branch 07 - Junagadh">Branch 07 - Junagadh</option>
+                        <option value="Branch 08 - Gandhinagar">Branch 08 - Gandhinagar</option>
+                        <option value="Branch 09 - Nadiad">Branch 09 - Nadiad</option>
+                        <option value="Branch 10 - Anand">Branch 10 - Anand</option>
+                        <option value="Branch 11 - Morbi">Branch 11 - Morbi</option>
+                        <option value="Branch 12 - Mehsana">Branch 12 - Mehsana</option>
+                        <option value="Branch 13 - Surendranagar">Branch 13 - Surendranagar</option>
+                        <option value="Branch 14 - Bharuch">Branch 14 - Bharuch</option>
+                        <option value="Branch 15 - Navsari">Branch 15 - Navsari</option>
+                        <option value="Branch 16 - Valsad">Branch 16 - Valsad</option>
+                        <option value="Branch 17 - Vapi">Branch 17 - Vapi</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" class="form-control" placeholder="••••••••" required>
+                </div>
+                <div style="margin-top: 30px;">
+                    <button type="submit" class="btn btn-gold btn-block">
+                        <i class="fa-solid fa-right-to-bracket"></i> Login to Dashboard
+                    </button>
+                </div>
+                <div id="login-error" style="color: #ef4444; font-size: 13px; text-align: center; margin-top: 15px; display: none;">
+                    Invalid Branch or Password!
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MAIN APP CONTAINER -->
+    <div id="app-container">
+        <header>
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <img src="logo.png" alt="Bank Logo" style="height: 45px; background: white; padding: 2px; border-radius: 50%;">
+                <h2 style="font-size: 16px; font-weight: 700; line-height: 1.2; color: white;">
+                    THE JUNAGADH COMMERCIAL CO-OPERATIVE BANK LTD.
+                    <span style="display: block; font-size: 11px; font-weight: 500; color: #93c5fd; letter-spacing: 1.5px; text-transform: uppercase;">GOLD LOAN SYSTEM</span>
+                </h2>
+            </div>
+            <div class="user-info">
+                <span class="branch-badge" id="current-user-badge">Branch 01</span>
+                <button class="btn btn-secondary btn-sm" id="logout-btn">
+                    <i class="fa-solid fa-right-from-bracket"></i> Logout
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <!-- BRANCH INTERFACE -->
+            <div id="branch-view" class="grid grid-dashboard">
+                <!-- Calculator Side -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>New Gold Loan Calculation</h3>
+                    </div>
+                    <div class="card-body">
+                        <form id="loan-form">
+                            <!-- Setup Section -->
+                            <div style="background-color: var(--bg-light); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px solid var(--border-color); display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label for="yesterday-packet-no" style="font-size: 11px; color: var(--text-muted); font-weight: bold; text-transform: uppercase;">Yesterday's Last Pkt No.</label>
+                                    <input type="number" id="yesterday-packet-no" class="form-control" style="padding: 8px 12px; font-size: 14px;" placeholder="e.g. 0" min="0" value="0">
+                                </div>
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label for="voucher-no" style="font-size: 11px; color: var(--text-muted); font-weight: bold; text-transform: uppercase;">Today's Voucher No.</label>
+                                    <input type="number" id="voucher-no" class="form-control" style="padding: 8px 12px; font-size: 14px; background-color: #e2e8f0; font-weight: bold;" readonly value="1">
+                                </div>
+                            </div>
+
+                            <div class="calculator-grid">
+                                <div class="form-group">
+                                    <label for="packet-no">Packet No. (Serial)</label>
+                                    <input type="number" id="packet-no" class="form-control" readonly required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="account-no">Gold Loan Account No.</label>
+                                    <input type="text" id="account-no" class="form-control" placeholder="Enter A/C No." required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="loan-type">Gold Loan Type</label>
+                                    <select id="loan-type" class="form-control" required>
+                                        <option value="GW">GW</option>
+                                        <option value="GS">GS</option>
+                                        <option value="GV">GV</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="customer-status">Customer Type</label>
+                                    <select id="customer-status" class="form-control" required>
+                                        <option value="New">New Customer</option>
+                                        <option value="Old">Old Customer</option>
+                                    </select>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label for="customer-name">Customer Name</label>
+                                    <input type="text" id="customer-name" class="form-control" placeholder="Enter Full Name" required>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label for="loan-amount">Loan Amount (₹)</label>
+                                    <input type="number" id="loan-amount" class="form-control" placeholder="e.g. 35000" min="1" required>
+                                </div>
+                            </div>
+
+                            <!-- Real-time Preview Area -->
+                            <div class="charges-preview">
+                                <div class="charges-preview-title">Calculation Breakdown</div>
+                                <div class="preview-row">
+                                    <span>Loan Amount:</span>
+                                    <span id="preview-loan-val">₹0</span>
+                                </div>
+                                <div class="preview-row">
+                                    <span>Document Charges:</span>
+                                    <span id="preview-doc-val">₹0</span>
+                                </div>
+                                <div class="preview-row">
+                                    <span>Valuation Charges:</span>
+                                    <span id="preview-val-val">₹100</span>
+                                </div>
+                                <div class="preview-row">
+                                    <span>Share Value (₹50):</span>
+                                    <span id="preview-share-val">₹50</span>
+                                </div>
+                                <div class="preview-row">
+                                    <span>Total Payable/Fees:</span>
+                                    <span id="preview-fees-val" style="color: var(--success); font-weight: 700;">₹150</span>
+                                </div>
+                                <div class="preview-row">
+                                    <span>Total Loan Settlement:</span>
+                                    <span id="preview-total-val" style="font-size: 16px;">₹150</span>
+                                </div>
+                            </div>
+
+                            <div style="margin-top: 24px;">
+                                <button type="submit" class="btn btn-primary btn-block">
+                                    <i class="fa-solid fa-save"></i> Save & Generate Voucher
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Transaction List Side -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Daily Transactions & Calculations Log</h3>
+                        <span style="font-size: 12px; font-weight: 600;" id="current-date-str"></span>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-container">
+                            <table id="transactions-table">
+                                <thead>
+                                    <tr>
+                                        <th>Vchr. No</th>
+                                        <th>Pkt. No</th>
+                                        <th>Account No</th>
+                                        <th>Type</th>
+                                        <th>Customer Name</th>
+                                        <th>Cust. Type</th>
+                                        <th>Loan Amt. (₹)</th>
+                                        <th>Doc. Charge (₹)</th>
+                                        <th>Val. Charge (₹)</th>
+                                        <th>Share (₹)</th>
+                                        <th>Total (₹)</th>
+                                        <th style="width: 80px;">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="transactions-body">
+                                    <!-- Dynamic Rows -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HEAD OFFICE ADMIN VIEW -->
+            <div id="admin-view" style="display: none;">
+                <div class="card" style="margin-bottom: 30px;">
+                    <div class="card-header">
+                        <h3>Head Office Administration Dashboard</h3>
+                        <button class="btn btn-secondary btn-sm" id="reset-all-btn">
+                            <i class="fa-solid fa-trash-can"></i> Reset All System Data
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-bottom: 30px;">
+                            <div class="card" style="background-color: var(--accent-gold-light); border: 1px solid var(--accent-gold);">
+                                <div class="card-body" style="text-align: center;">
+                                    <h4 style="color: var(--text-muted); font-size: 13px; text-transform: uppercase;">Total Loans Issued</h4>
+                                    <h1 style="font-size: 36px; font-weight: 700; color: var(--primary-color);" id="admin-total-loan">₹0</h1>
+                                </div>
+                            </div>
+                            <div class="card">
+                                <div class="card-body" style="text-align: center;">
+                                    <h4 style="color: var(--text-muted); font-size: 13px; text-transform: uppercase;">Total Document Charges</h4>
+                                    <h1 style="font-size: 36px; font-weight: 700; color: var(--primary-color);" id="admin-total-doc">₹0</h1>
+                                </div>
+                            </div>
+                            <div class="card">
+                                <div class="card-body" style="text-align: center;">
+                                    <h4 style="color: var(--text-muted); font-size: 13px; text-transform: uppercase;">Total Valuation Charges</h4>
+                                    <h1 style="font-size: 36px; font-weight: 700; color: var(--primary-color);" id="admin-total-val">₹0</h1>
+                                </div>
+                            </div>
+                            <div class="card">
+                                <div class="card-body" style="text-align: center;">
+                                    <h4 style="color: var(--text-muted); font-size: 13px; text-transform: uppercase;">Total Shares Issued</h4>
+                                    <h1 style="font-size: 36px; font-weight: 700; color: var(--primary-color);" id="admin-total-share">₹0</h1>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Branch-wise Transaction Summaries</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-container">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th>Branch Name</th>
+                                                <th>Total Entries</th>
+                                                <th>Total Loan Amt. (₹)</th>
+                                                <th>Total Doc. Charge (₹)</th>
+                                                <th>Total Val. Charge (₹)</th>
+                                                <th>Total Share Amt. (₹)</th>
+                                                <th>Total Net Settled (₹)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="admin-branch-summary-body">
+                                            <!-- Branch calculations aggregated -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- VOUCHER MODAL & PRINT CONTAINER -->
+    <div id="voucher-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Voucher Generated</h3>
+                <button style="background: none; border: none; font-size: 20px; cursor: pointer; color: var(--text-muted);" onclick="closeVoucherModal()">×</button>
+            </div>
+            <div class="modal-body" id="printable-voucher-area">
+                <!-- Printable Voucher HTML Template (Populated via JS) -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeVoucherModal()">Close</button>
+                <button class="btn btn-gold" id="print-voucher-btn">
+                    <i class="fa-solid fa-print"></i> Print Receipt
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
